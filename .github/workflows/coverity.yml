@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     container: nvidia/cuda:12.4.1-devel-ubuntu22.04
     steps:
-      - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Configure image
         run: >
           apt update && apt install -y cmake curl git jq libstdc++-12-dev \
@@ -45,7 +45,7 @@ jobs:
             -DCUTLASS_ENABLE_SYCL=ON  \
             -DDPCPP_SYCL_TARGET=nvptx64-nvidia-cuda  \
             -DDPCPP_SYCL_ARCH=sm_80
-      - uses: vapier/coverity-scan-action@2068473c7bdf8c2fb984a6a40ae76ee7facd7a85 # v1.8.0
+      - uses: vapier/coverity-scan-action@1b6fd4eaba6651aa354c9ea7f48caa1710b4e12e # v1.9.0
         with:
           email: ${{ secrets.COVERITY_SCAN_EMAIL }}
           token: ${{ secrets.COVERITY_SCAN_TOKEN }}
